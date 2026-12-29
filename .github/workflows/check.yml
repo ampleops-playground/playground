@@ -1,0 +1,17 @@
+name: check
+on:
+  pull_request:
+    branches-ignore: ['ampleops/**']
+  push:
+    branches-ignore: ['ampleops/**']
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo "looked-at commit=$(git rev-parse HEAD) files=$(git rev-parse 'HEAD^{tree}')"
+      - run: test ! -e red
